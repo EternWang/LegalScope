@@ -226,7 +226,15 @@ th[aria-sort="ascending"] span::after{content:"↑"}
 .citation-section{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 var(--gap)}
 .citation-section p{margin-top:9px}
 .citation-section button{margin-top:16px}
-.citation-section pre{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:20px}
+.citation-section pre{container-type:inline-size;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:20px}
+/* Reflow fields on narrow screens without changing the copied BibTeX. */
+@container (max-width:390px){
+  .citation-section code{font-size:clamp(.75rem,3.58cqi,.85rem)}
+  .citation-section code span{
+    display:inline-block;vertical-align:top;width:100%;white-space:normal;
+    padding-inline-start:1.4em;text-indent:-1.4em;text-wrap:pretty
+  }
+}
 .citation-section details{grid-column:1/-1}
 .citation-section details p{margin:0 0 12px}
 
