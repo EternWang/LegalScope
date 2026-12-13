@@ -75,6 +75,10 @@ def main() -> None:
     # Publish only explicit assets. Reject leftovers rather than accidentally
     # deploying stale examples or unrelated local files from an old build.
     site_files = [root / "site" / name for name in ("style.css", "app.js", "favicon.svg")]
+    font_files = [root / "site/fonts" / name for name in (
+        "newsreader.woff2", "ibm-plex-mono.woff2",
+        "Newsreader-LICENSE.txt", "IBM-Plex-Mono-LICENSE.txt",
+    )]
     figure_files = sorted((root / "assets/figures").glob("*.png"))
     figure_files += [root / "assets/figures" / name for name in (
         "paper_collection_pipeline.svg", "paper_collection_pipeline.pdf",
@@ -84,6 +88,7 @@ def main() -> None:
     allowed = {Path(source.name) for source in site_files} | {Path("assets") / source.name for source in figure_files}
     allowed |= {Path(f"{key}.html") for key in PAGES}
     allowed |= {Path("icons") / source.name for source in icon_files}
+    allowed |= {Path("fonts") / source.name for source in font_files}
     allowed |= {Path("data") / name for name in METADATA_FILES} | {Path("data/results.json"), Path(".nojekyll")}
     # Earlier builds copied this developer note; it is safe to keep, but no
     # longer copied into new builds.
@@ -93,6 +98,9 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
     for source in site_files:
         shutil.copy2(source, output / source.name)
+    (output / "fonts").mkdir(exist_ok=True)
+    for source in font_files:
+        shutil.copy2(source, output / "fonts" / source.name)
     (output / "assets").mkdir(exist_ok=True)
     for source in figure_files:
         shutil.copy2(source, output / "assets" / source.name)
