@@ -76,7 +76,7 @@ def main() -> None:
     # deploying stale examples or unrelated local files from an old build.
     site_files = [root / "site" / name for name in ("style.css", "app.js", "favicon.svg")]
     font_files = [root / "site/fonts" / name for name in (
-        "newsreader.woff2", "ibm-plex-mono.woff2",
+        "newsreader.woff2", "ibm-plex-mono.woff2", "ibm-plex-mono-regular.woff2",
         "Newsreader-LICENSE.txt", "IBM-Plex-Mono-LICENSE.txt",
     )]
     figure_files = sorted((root / "assets/figures").glob("*.png"))
