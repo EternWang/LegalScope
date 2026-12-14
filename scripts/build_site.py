@@ -126,7 +126,7 @@ def main() -> None:
             parser.error(f"Expected one {track} prompt placeholder.")
         formatted = re.sub(r"^(\[[^\n]+\])$", r'<span class="prompt-label">\1</span>', html.escape(prompt), flags=re.MULTILINE)
         pages["examples"] = pages["examples"].replace(marker, formatted)
-    for name, attribute in (("style.css", "href"), ("app.js", "src")):
+    for name, attribute in (("style.css", "href"), ("app.js", "src"), ("favicon.svg", "href")):
         version = hashlib.sha256((output / name).read_bytes()).hexdigest()[:12]
         layout = layout.replace(f'{attribute}="{name}"', f'{attribute}="{name}?v={version}"')
     icon_version = hashlib.sha256((output / "icons/section-icons.svg").read_bytes()).hexdigest()[:12]
